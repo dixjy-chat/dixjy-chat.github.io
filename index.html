@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dixjy — Private Messaging</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+
+<!-- LOGIN PAGE -->
+<div id="login" class="login-page">
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-logo">Dixjy</div>
+      <div class="login-title">Welcome Back</div>
+      <div class="login-subtitle">Sign in to your account</div>
+
+      <form onsubmit="event.preventDefault(); window.handleLogin();">
+        <div class="input-group">
+          <input id="email" type="email" placeholder="Email address" autocomplete="email" required>
+        </div>
+
+        <div class="input-group">
+          <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+        </div>
+
+        <button id="loginBtn" type="submit" class="btn-primary">Sign In</button>
+      </form>
+
+      <div class="login-footer">
+        <p>Demo credentials required. Ask admin for account.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="app-container">
+  <header class="topbar">
+    <div class="brand">Dixjy</div>
+    <div style="margin-left: auto; display: flex; align-items: center; gap: 16px;">
+      <span id="userDisplay" style="font-size: 14px; color: #999;"></span>
+      <button id="logoutBtn" class="btn-sm" style="background: rgba(255, 59, 48, 0.8);">Logout</button>
+    </div>
+  </header>
+
+  <div class="app-main">
+    <aside class="sidebar">
+      <div class="sidebar-header">Conversations</div>
+      <div id="userList" class="conversations-list"></div>
+
+      <div class="sidebar-bottom">
+        <input id="otherUsernameInput" type="text" placeholder="@username" autocomplete="off">
+        <button id="startConvBtn" class="btn-sm">New</button>
+      </div>
+    </aside>
+
+    <main class="chat-container">
+      <div id="messages" class="messages-area"></div>
+
+      <div class="chat-input-bar">
+        <input id="messageInput" type="text" placeholder="Message..." autocomplete="off">
+        <button id="sendBtn" class="btn-send">Send</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
